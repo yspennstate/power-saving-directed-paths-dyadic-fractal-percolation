@@ -11,3 +11,5 @@ In planar dyadic fractal percolation with retention probability p < 1, let L_n b
 - `CHECK.log`: the output of that run.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.25140631
+
+Current version on Zenodo: https://doi.org/10.5281/zenodo.25164341
