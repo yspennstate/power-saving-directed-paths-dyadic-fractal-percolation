@@ -1,0 +1,369 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Prob}{\mathbb P_p}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\title{A power saving for directed paths in planar dyadic fractal percolation}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In planar dyadic fractal percolation with retention probability $p<1$, let $L_n$ be the largest number of retained
+depth-$n$ squares met by an up-right lattice path between opposite corners. Ganguly, Ginsburg and Jing proved that
+$L_n\le 2^n e^{-cn/\log n}$ with probability at least $1-e^{-c'n^{10}}$ and predicted that the saving is in fact a
+power of $2^n$. We prove that there is $\delta=\delta(p)>0$ with $L_n\le 2^{(1-\delta)n}$ with probability at least
+$1-2^{-n}$ for all large $n$; at $p=3/4$ one may take $\delta=1/(184\cdot 2^{46})$. The proof works across a
+sparse sequence of scales: a path that changes direction loses weight by convexity, and a path that keeps its
+direction crosses a square with no retained descendants. We also show that the bound of Ganguly, Ginsburg and Jing
+already implies a power saving with an inexplicit exponent, by comparing blocks of levels.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 60K35, 28A80, 60D05.
+
+\noindent\textit{Keywords.} fractal percolation, Mandelbrot percolation, directed paths, last passage, multiscale analysis.
+
+
+\section{Introduction}
+
+Start with the unit square $[0,1]^2$, divide every retained square into four equal squares, and retain each child
+independently with probability $p$. Write $\Prob$ for the law of this process. At depth $n$ put $N=2^n$. The site
+$z=(x,y)\in\{0,\ldots,N-1\}^2$ stands for the square $[x/N,(x+1)/N)\times[y/N,(y+1)/N)$ and is \emph{marked} if
+that square is retained at depth $n$. Let $L_n$ be the largest number of marked sites on a path from $(0,0)$ to
+$(N-1,N-1)$ whose steps are $(1,0)$ or $(0,1)$. Paths may pass through unmarked sites, and both endpoints count.
+Thus $L_n\le 2N-1$ always.
+
+Chayes~\cite{Cha} showed that for every $p<1$ the retained set almost surely contains no directed crossing, so that
+$L_n<2N-1$ for all large $n$; Chayes, Pemantle and Peres~\cite{CPP} extended this to retention probabilities that
+tend to $1$ with the depth, as long as the limiting set has zero area. Buczolich, J\"arvenp\"a\"a, J\"arvenp\"a\"a, Keleti and P\"oyht\"ari proved that the
+limiting set is almost surely purely $1$-unrectifiable for every $0\le p<1$~\cite[Theorem~4.17]{BJJKP}; their
+argument also rests on holes near lines. Ganguly, Ginsburg and Jing~\cite[Theorem~1.7]{GGJ} proved that for every
+$p\in(0,1)$ there is $c=c(p)>0$ with
+\begin{equation}\label{eq:ggj}
+ \Prob\bigl(L_n\ge 2^ne^{-cn/\log n}\bigr)\le e^{-c'n^{10}}\qquad(n\ge1),
+\end{equation}
+$c'$ a universal constant, for their box version of $L_n$, which dominates ours (Section~\ref{sec:second}). They
+remark that the factor $\log n$ should be an artifact of the method and that the true growth is $2^{\gamma n+o(n)}$ as
+$n\to\infty$ for some $\gamma=\gamma(p)\in(0,1)$~\cite[Remark~1.9]{GGJ}, and that an implementation of their multiscale scheme
+which needs the base estimate only on average over scales and locations should remove the factor $\log n$, in the
+spirit of Ding and Zhang~\cite{DZ}; they do not carry this out~\cite[Remark~3.5]{GGJ}. Our result is the upper half of
+the prediction of~\cite[Remark~1.9]{GGJ}.
+
+\begin{theorem}\label{thm:main}
+For each $0\le p<1$ there are $\delta>0$ and an integer $n_0$ such that
+\[
+  \Prob\bigl(L_n>2^{(1-\delta)n}\bigr)\le 2^{-n}\qquad(n\ge n_0).
+\]
+For $p=3/4$ one may take $\delta=1/(184\cdot 2^{46})$ and $n_0=23(16\cdot 2^{46}+2)$.
+\end{theorem}
+
+The constants are far from what the method can give and far from the truth; the point is that the exponent
+saving is fixed. Section~\ref{sec:holes} shows that, with high probability, at least half of a sparse sequence of
+scales have the following property at every site: every nearly straight segment through the site at that scale
+passes a square all of whose retained-depth labels vanish. Section~\ref{sec:weight} turns this into a loss of a fixed
+fraction of a weight at each such scale. The weight of a time interval of a path is its length times
+$2-s^2$, where $s$ is its fraction of horizontal steps; by convexity, a path that changes direction loses weight in
+proportion to the variance of $s$ over subintervals, and a path that does not is close to a straight segment and so
+meets a hole.
+
+Section~\ref{sec:second} gives a second, shorter argument. It obtains the improvement anticipated in~\cite[Remark~3.5]{GGJ}
+by a different route, using~\eqref{eq:ggj} as a black box across blocks of levels. It shows
+that \eqref{eq:ggj} by itself already implies a power saving: a sub-multiplicative inequality across blocks of $m$ levels upgrades any single-scale bound
+$\Prob(L_m>2^m/8)\le 2^{-8m-4}$ to $L_n\le 2^{(1-1/(2m))n}$ with high probability. This route gives no explicit
+exponent, since $m$ depends on the unspecified constants in \eqref{eq:ggj}. The symbols used throughout are listed
+in Appendix~\ref{app:notation}.
+
+The precise growth exponent $\gamma(p)$ and the matching lower bound in~\cite[Remark~1.9]{GGJ} remain open.
+
+\section{Holes near straight segments}\label{sec:holes}
+
+Use independent Bernoulli labels of mean $p$ on \emph{all} squares of positive depth, including descendants of
+deleted squares. A site is marked if and only if every square on its ancestral line, down to and including its own
+square, has label one; this gives the law $\Prob$. For $1\le j\le n$ the depth-$j$ squares, in index coordinates,
+partition $[0,N)^2$ into half-open boxes of side $N/2^j$, and an integer site lies in a box exactly when its square
+descends from the corresponding depth-$j$ square.
+
+Choose an integer $\ell\ge 6$, put $K=2^\ell$, and require
+\begin{equation}\label{eq:choose}
+ (2K)^2(K+1)\exp\bigl(-(1-p)^4 K/64\bigr)\le 2^{-16\ell}.
+\end{equation}
+Such an $\ell$ exists since the exponential dominates every power of $K$. For $p=3/4$ and $\ell=23$ we have
+$(1-p)^4K/64=512$ and $(2K)^2(K+1)<2^{72}$, so the left side is less than $2^{72}e^{-512}<2^{-440}$.
+
+Let $n\ge\ell$, $D=\lfloor n/\ell\rfloor$ and $d\in\{0,\ldots,D-1\}$. Write $R=N/K^d$ and $b=R/K$; both are
+integers, since $\ell(d+1)\le n$. For each square $Q=q+[0,R)^2$ of depth $\ell d$, with lower left corner $q$,
+consider the finite family of chords
+\[
+   \gamma(t)=a+t(u,1-u),\qquad 0\le t\le R,\qquad
+   a\in b\Z^2\cap(q+[-R,R)^2),\quad u\in\{0,1/K,\ldots,1\}.
+\]
+For a chord $\gamma$ and $h=0,\ldots,K/64-1$ put $i=64h$ and take the closed sample square
+\[
+ S_i(\gamma)=\gamma(ib)+[-4b,4b]^2 .
+\]
+Call $S_i(\gamma)$ \emph{empty} if every box of side $8b$ in $[0,N)^2$ that meets it has label zero; this includes
+the case that no box meets it. An empty sample square contains no marked site, since a marked site needs label one
+on its ancestor of side $8b$. Call $Q$ \emph{good} if each chord in its family has at least one empty sample square.
+
+\begin{lemma}\label{lem:good}
+With probability at least $1-2^{-n}$, every site belongs to a good square for at least $D/2$ of the indices $d$.
+\end{lemma}
+
+\begin{proof}
+In one coordinate a closed interval of length $8b$ meets at most two half-open grid intervals of length $8b$, so at
+most four labels must vanish for a sample square to be empty. This has probability at least $(1-p)^4$. Consecutive
+sample centers on a chord differ by $64b(u,1-u)$, which has maximum norm at least $32b$ since $\max(u,1-u)\ge1/2$.
+A box of side $8b$ meeting two closed sample squares of half-width $4b$ would force their centers to lie within
+$4b+8b+4b=16b$ of each other. Hence the $K/64$ tests on one chord use disjoint sets of labels and are independent.
+There are $(2K)^2$ choices of $a$ and $K+1$ choices of $u$, so by \eqref{eq:choose}
+\[
+ \Prob(Q\text{ is not good})\le (2K)^2(K+1)\bigl(1-(1-p)^4\bigr)^{K/64}\le 2^{-16\ell}.
+\]
+
+For a fixed site the containing squares of depth $\ell d$, $0\le d<D$, are deterministic. The goodness of the one
+of depth $\ell d$ depends only on labels of depth $\ell(d+1)-3$, which is the depth of boxes of side $8b$. These
+depths are distinct and lie in $[3,n-3]$, so the events are independent across $d$. A union bound over sets of at
+least $D/2$ bad indices and over the $4^n$ sites bounds the failure probability by
+\[
+ 4^n\,2^D\,2^{-8\ell D}\le 2^{-n},
+\]
+because $D\ge1$ and $n<\ell(D+1)\le 2\ell D$ give $3n+D<6\ell D+D\le 8\ell D$.
+\end{proof}
+
+\section{A weight for directed paths}\label{sec:weight}
+
+Fix a path from $(0,0)$ to $(N-1,N-1)$ and append one right step and one up step, giving vertices
+$v_0,\ldots,v_{2N}$; the two added vertices lie outside the grid and are unmarked. Attach the mark of $v_j$ to the
+time $j$ of the step leaving it, so that the endpoint $v_{2N-2}$ is counted at time $2N-2$.
+
+Split the time interval $[0,2N)$ into the two roots $[0,N)$ and $[N,2N)$, and split every interval into $K$ equal
+half-open children for $D$ generations. At depth $d<D$ a parent $I=[t_0,t_0+R)$ has the children
+$I_i=[t_0+ib,t_0+(i+1)b)$, $0\le i<K$, and the leaves have length $N/K^D\ge1$. An interval is \emph{active} if it
+contains a marked time. Write $|I|$ for the number of steps in $I$ and $s_I$ for the fraction of them that are
+horizontal, and put
+\[
+ W(I)=|I|\,(2-s_I^2),\qquad V_I=\frac1K\sum_{i=0}^{K-1}(s_{I_i}-s_I)^2 .
+\]
+Since $s_I$ is the mean of the child fractions,
+\begin{equation}\label{eq:variance}
+ W(I)-\sum_{i=0}^{K-1}W(I_i)=R\,V_I\ge0,\qquad |I|\le W(I)\le 2|I| .
+\end{equation}
+
+\begin{lemma}\label{lem:one}
+Let $I$ be an interval of depth $d$, and suppose that some time $j\in I$ is marked and that $v_j$ lies in a good
+square $Q$ of depth $\ell d$. Then
+\[
+ \sum_{i:\,I_i\ \mathrm{active}}W(I_i)\le\rho\,W(I),\qquad \rho=1-\frac{1}{2K^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+If $V_I>K^{-2}$, then by \eqref{eq:variance} the children together weigh at most $W(I)-R/K^2$, and
+$R/K^2\ge W(I)/(2K^2)$.
+
+Suppose $V_I\le K^{-2}$ and compare the path with the segment $g(t)=v_{t_0}+t(s_I,1-s_I)$, $0\le t\le R$. At the
+start of the $i$-th child the two coordinate errors are opposite, and by Cauchy--Schwarz
+\[
+ \norm{v_{t_0+ib}-g(ib)}=b\,\Bigl|\sum_{h=0}^{i-1}(s_{I_h}-s_I)\Bigr|\le b\sqrt{iKV_I}\le b .
+\]
+The path reaches the marked vertex $v_j\in Q$ from $v_{t_0}$ monotonically in fewer than $R$ steps, so
+$v_{t_0}\in q+(-R,R)^2$. Round the coordinates of $v_{t_0}$ down to multiples of $b$ and $s_I$ down to a multiple
+of $1/K$. Since $q$ is a multiple of $b$, the result is a chord $\gamma$ of the family of $Q$, and
+$\norm{g(t)-\gamma(t)}<b+R/K=2b$ for $0\le t\le R$.
+
+Let $S_i(\gamma)$ be an empty sample square; note $i\le K-64$. Every vertex visited at a time of $I_i$ lies within $b$
+of the start of $I_i$, hence within $b+b+2b=4b$ of $\gamma(ib)$, and so it is unmarked. Thus $I_i$ is inactive and
+the active children weigh at most $W(I)-W(I_i)\le W(I)-b$. As $b=R/K\ge W(I)/(2K)$, in both cases the loss is at
+least $W(I)/(2K^2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $p=0$ there are no marks once $n\ge1$, so let $0<p<1$ and work on the event of Lemma~\ref{lem:good}. Call an
+active interval \emph{contracting} if its active children weigh at most $\rho$ times its own weight. For an active
+interval $J$ let $\kappa(J)$ be the number of its contracting strict ancestors, and give $J$ the adjusted weight
+$\rho^{-\kappa(J)}W(J)$. The adjusted weights of the active children of an active interval sum to at most its own
+adjusted weight: at a contracting interval by definition, and at any other one by \eqref{eq:variance}.
+
+An active leaf $J$ contains a marked time $j$. Its ancestors of depths $0,\ldots,D-1$ all contain $j$ and are
+therefore active, and by Lemma~\ref{lem:good} the vertex $v_j$ lies in a good square of depth $\ell d$ for at least
+$D/2$ values of $d$. By Lemma~\ref{lem:one} the ancestor of depth $d$ is contracting for each such $d$, so
+$\kappa(J)\ge D/2$. A leaf carries at most $|J|\le W(J)$ marks and the two roots weigh at most $4N$ together, so the
+number of marked sites on the path is at most
+\[
+ \sum_{J\ \mathrm{active\ leaf}}W(J)\le\rho^{D/2}\sum_{J\ \mathrm{active\ leaf}}\rho^{-\kappa(J)}W(J)
+ \le4N\rho^{D/2}\le 2^{\,n+2-D/(4K^2)},
+\]
+using $1-x\le2^{-x}$ for $x\ge0$. The bound holds for every path at once. With
+\[
+ \delta=\frac1{8\ell K^2},\qquad n_0=\ell(16K^2+2),
+\]
+the inequality $D>n/\ell-1$ gives
+\[
+ \frac D{4K^2}>\frac{n/\ell-1}{4K^2}=2+\delta n+\frac{n-n_0}{8\ell K^2}\ge2+\delta n\qquad(n\ge n_0),
+\]
+and the exceptional event has probability
+at most $2^{-n}$. The choice $\ell=23$ at $p=3/4$ gives the stated constants.
+\end{proof}
+
+\section{A power saving from the tail bound of Ganguly, Ginsburg and Jing}\label{sec:second}
+
+In~\cite[Definitions~2.2 and~2.3]{GGJ} the maximum, which we write $\widehat L_m$, is taken over chains of
+half-open depth-$m$ boxes joined by unit up or right steps, from the box containing $(0,0)$ to the box containing
+$(1,1)$. Extend the labels independently outside the unit square. Every path of the kind counted by $L_m$ extends by
+one right step and one up step to the box containing $(1,1)$, so $L_m\le\widehat L_m$, and \eqref{eq:ggj} applies to
+$L_m$. Fix $0<p<1$. Since $e^{-cm/\log m}\to0$ and $c'm^{10}-8m\log2\to\infty$, we may fix $m$ so large that, with
+$B=2^m$,
+\[
+ \eta=\Prob(L_m>B/8)\le\frac1{16B^8}.
+\]
+
+For a dyadic square $A$ let $Y_t(A)$ be the path maximum at relative depth $t$ inside $A$, computed from the next
+$t$ levels of labels below $A$ with $A$ itself treated as retained; thus $Y_0(A)=1$ and $Y_t(A)\le 2^{t+1}-1$. Put
+$X(A)=Y_m(A)$ and let $\mathcal C(A)$ be the set of the $B^2$ squares $m$ levels below $A$. For $t\ge0$,
+\begin{equation}\label{eq:block}
+ Y_{m+t}(A)\le X(A)\max_{A'\in\mathcal C(A)}Y_t(A').
+\end{equation}
+Indeed, dividing the site coordinates of a path by $2^t$, rounding down and suppressing repetitions gives an up-right
+path across the $B\times B$ grid of $\mathcal C(A)$, and at most $X(A)$ of the squares it visits are retained. The
+visit to each such square $A'$ is a contiguous stretch of the path, which extends inside $A'$ to a path between the
+lowest leftmost and highest rightmost sites of $A'$ because unmarked sites are allowed; so it carries at most
+$Y_t(A')$ marks.
+
+Write $n=km+r$ with $0\le r<m$. Iterating \eqref{eq:block},
+\[
+ L_n\le 2^{r+1}\max_{A_0,\ldots,A_{k-1}}\ \prod_{j=0}^{k-1}X(A_j),\qquad A_0=[0,1]^2,\quad A_{j+1}\in\mathcal C(A_j).
+\]
+Along a fixed chain the factors $X(A_j)$ use disjoint levels of labels, so they are independent, each with the law
+of $L_m$. The probability that some chain has at least $k/2$ factors larger than $B/8$ is at most
+\[
+ B^{2k}\,2^k\,\eta^{k/2}\le(2B^2)^{-k};
+\]
+this union bound needs no independence between chains. Outside this event every product is at most
+$(B/8)^{k/2}(2B)^{k/2}=(B/2)^k$, since $X(A)<2B$, and so $L_n\le 2^{n+1-k}$. For $n\ge 4m$ we have
+$k\ge 1+n/(2m)$ and $2mk\ge n$, hence
+\[
+ \Prob\bigl(L_n>2^{(1-1/(2m))n}\bigr)\le(2B^2)^{-k}\le 2^{-n}.
+\]
+
+\section*{Open problems}
+\begin{enumerate}
+\item \emph{The exponent.} Determine $\gamma(p)=\lim_n n^{-1}\log_2 L_n$, or show that the limit exists. The
+argument above gives $\gamma(p)\le 1-\delta(p)$ with $\delta(p)$ only polynomially small in $1-p$: condition
+\eqref{eq:choose} forces $K$ to grow like a power of $(1-p)^{-1}$, and the saving per scale is $1/(2K^2)$.
+Remark~1.9 of~\cite{GGJ} predicts $\gamma(p)\to0$ as $p\to0$.
+\item \emph{A loss at every scale.} Lemma~\ref{lem:one} loses a fraction $1/(2K^2)$ of the weight only at scales
+separated by $\ell$ levels, because the empty sample squares need room. Is there a weight that loses a fixed
+fraction at every level, as in the heuristic $L_n\le 0.99^n2^{n+1}$ of~\cite[Section~1.6]{GGJ}?
+\item \emph{Higher dimensions.} The result of~\cite{GGJ} is restricted to the plane because its base estimate uses the
+absence of directed fractal percolation, which is established for $d=2$~\cite{Cha} and expected in every dimension
+(see~\cite[Remark~1.8]{GGJ}).
+Sections~\ref{sec:holes} and~\ref{sec:weight} do not use that statement. The argument there, however, uses the plane through
+the one-parameter description of a directed path by its horizontal step fraction, on which the weight of
+Section~\ref{sec:weight} is built. Does Theorem~\ref{thm:main} hold for directed paths in every dimension three or more?
+\item \emph{Typical value.} Is $L_n/\mathbb E L_n$ concentrated, and at what scale does $\log L_n$ fluctuate? Both
+proofs above control only the upper tail.
+\item \emph{Lower bound.} For $p>1/4$ the limiting set is nonempty with positive probability, and on this event
+\cite[Remark~1.9]{GGJ} sketches a polynomial lower bound. Is the lower exponent equal to the upper one, and is it continuous in $p$?
+\end{enumerate}
+
+\section*{Code and data availability}
+The file \texttt{check\_constants.py} (Python~3, standard library, exact integer and rational arithmetic) verifies the
+numerical claims of the paper at $p=3/4$, $\ell=23$: condition \eqref{eq:choose}, the values of $\delta$ and $n_0$,
+and the inequality $D/(4K^2)\ge2+\delta n$ at $n=n_0$ and nearby. It is distributed with the source files and the
+compiled paper at \url{https://github.com/yspennstate/power-saving-directed-paths-dyadic-fractal-percolation}. The work
+used Math Brain~\cite{MathBrainRepo}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which the question of Ganguly, Ginsburg and Jing~\cite[Remark~1.9]{GGJ}
+was taken. Results known before this work are those of Chayes~\cite{Cha}, Chayes, Pemantle and Peres~\cite{CPP}, Buczolich, J\"arvenp\"a\"a, J\"arvenp\"a\"a, Keleti
+and P\"oyht\"ari~\cite{BJJKP}, and Ganguly, Ginsburg and Jing~\cite{GGJ}, as cited; Theorem~\ref{thm:main} and the
+arguments of Sections~\ref{sec:holes}--\ref{sec:second} are new; Section~\ref{sec:second} obtains, by a different
+argument, the improvement anticipated in~\cite[Remark~3.5]{GGJ}. An OpenAI Codex agent (model gpt-6.3-astra, reasoning effort xhigh) found and wrote both proofs. A second
+Codex agent (model gpt-6.3-astra, reasoning effort xhigh), given that manuscript as a blind auditor, checked it line by line, gave a second proof of the
+path bound by a relative-entropy argument, and ran exact finite checks of the sample-square geometry and the boundary
+cases. A Claude Opus 5.5 (Anthropic) agent checked every step of Sections~\ref{sec:holes} and~\ref{sec:weight} by
+hand, read Theorem~1.7, Remarks~1.8, 1.9 and~3.5 and Definitions~2.2--2.3 of~\cite{GGJ} and Theorem~4.17
+of~\cite{BJJKP} in the sources, rewrote the manuscript into the present text, and wrote \texttt{check\_constants.py},
+which uses exact integer and rational arithmetic and was run. A second Claude Opus 5.5 agent read the manuscript cold,
+checked both proofs and re-derived every constant. Claude Fable 5.2 (Anthropic) was consulted as a reviewer of the
+checks and of the attributions. In all, four agents worked on the paper, in sequence, each from the previous one's
+written output. No proof assistant was used. The human author directed
+and authorized the final release of this paper, stands behind every mathematical claim, citation and any remaining
+error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{BJJKP}
+\bibitem[BJJKP]{BJJKP} Z.~Buczolich, E.~J\"arvenp\"a\"a, M.~J\"arvenp\"a\"a, T.~Keleti and T.~P\"oyht\"ari,
+\emph{Fractal percolation is unrectifiable}, Adv. Math. \textbf{390} (2021), 107906.
+\url{https://doi.org/10.1016/j.aim.2021.107906}
+\bibitem[Cha]{Cha} L.~Chayes, \emph{On the absence of directed fractal percolation}, J. Phys. A \textbf{28} (1995),
+no.~10, L295. \url{https://doi.org/10.1088/0305-4470/28/10/003}
+\bibitem[CPP]{CPP} L.~Chayes, R.~Pemantle and Y.~Peres, \emph{No directed fractal percolation in zero area}, J. Stat.
+Phys. \textbf{88} (1997), 1353--1362. \url{https://doi.org/10.1007/BF02732437}
+
+\bibitem[DZ]{DZ} J.~Ding and F.~Zhang, \emph{Liouville first passage percolation: geodesic length exponent is strictly
+larger than 1 at high temperatures}, Probab. Theory Related Fields \textbf{174} (2019), 335--367.
+\url{https://doi.org/10.1007/s00440-019-00905-5}
+
+\bibitem[GGJ]{GGJ} S.~Ganguly, V.~Ginsburg and K.~Jing, \emph{Directed fractal percolation and non-Lipschitz
+variants}, arXiv:2610.12366 (2026).
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026. \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\appendix
+\section{Notation}\label{app:notation}
+\begin{tabular}{p{0.3\linewidth}p{0.62\linewidth}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$p,\Prob$ & Retention probability and the law of the process\\
+$n,N,L_n$ & Depth, grid side $2^n$, maximal number of marked sites on a path\\
+$\delta,n_0$ & Saving in the exponent and starting depth\\
+$\ell,K,D$ & Levels per scale, $K=2^\ell$, number of scales\\
+$d,R,b$ & Scale index, parent length $N/K^d$, child length $R/K$\\
+$Q,q$ & Square of side $R$ and its lower left corner\\
+$\gamma,a,u,S_i(\gamma)$ & Chord, its start, its horizontal speed, sample square\\
+$v_j,I,I_i$ & Vertex at time $j$, parent interval, its $i$-th child\\
+$s_I,W(I),V_I$ & Horizontal fraction, weight, variance of the child fractions\\
+$g$ & Segment through $v_{t_0}$ with slope given by $s_I$\\
+$\rho,\kappa(J)$ & Contraction factor, number of contracting ancestors\\
+$m,B,\eta$ & Block depth, $B=2^m$, exceedance probability\\
+$A,\mathcal C(A),Y_t(A),X(A)$ & Dyadic square, its descendants $m$ levels down, local path maxima\\
+$k,r$ & Quotient and remainder of $n$ by $m$\\
+\bottomrule
+\end{tabular}
+
+\end{document}

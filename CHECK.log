@@ -1,0 +1,11 @@
+PASS (1-p)^4 K/64 = 512
+PASS (2K)^2 (K+1) < 2^72
+PASS 2^72 e^-512 < 2^-440
+PASS 2^-440 <= 2^(-16 l)
+PASS delta = 1/(184 * 2^46)
+PASS 8 l K^2 = 12947848928690176
+PASS n0 = 23 (16 * 2^46 + 2) = 25895697857380398
+PASS D/(4K^2) >= 2 + delta n for n0 <= n <= n0 + 3l
+PASS n0 is the threshold of n/(8lK^2) >= 2 + 1/(4K^2)
+PASS 3n + D <= 8 l D for l <= n <= 50 l
+ALL PASS
