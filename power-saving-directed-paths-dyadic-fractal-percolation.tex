@@ -73,6 +73,11 @@ For each $0\le p<1$ there are $\delta>0$ and an integer $n_0$ such that
 For $p=3/4$ one may take $\delta=1/(184\cdot 2^{46})$ and $n_0=23(16\cdot 2^{46}+2)$.
 \end{theorem}
 
+The growth exponent itself is determined in \cite{Shm}: in every dimension $d\ge 2$ and for $2^{-d}<p<1$,
+$L_n=2^{\gamma n+o(n)}$ almost surely on survival, with a deterministic $0<\gamma<1$, both for coordinatewise
+increasing paths and for nearest-neighbour space-time paths. That result contains the power saving of
+Theorem~\ref{thm:main} as an almost sure statement, without the explicit $\delta$ and the bound $2^{-n}$.
+
 The constants are far from what the method can give and far from the truth; the point is that the exponent
 saving is fixed. Section~\ref{sec:holes} shows that, with high probability, at least half of a sparse sequence of
 scales have the following property at every site: every nearly straight segment through the site at that scale
@@ -263,10 +268,10 @@ $k\ge 1+n/(2m)$ and $2mk\ge n$, hence
 
 \section*{Open problems}
 \begin{enumerate}
-\item \emph{The exponent.} Determine $\gamma(p)=\lim_n n^{-1}\log_2 L_n$, or show that the limit exists. The
-argument above gives $\gamma(p)\le 1-\delta(p)$ with $\delta(p)$ only polynomially small in $1-p$: condition
-\eqref{eq:choose} forces $K$ to grow like a power of $(1-p)^{-1}$, and the saving per scale is $1/(2K^2)$.
-Remark~1.9 of~\cite{GGJ} predicts $\gamma(p)\to0$ as $p\to0$.
+\item \emph{The exponent.} For $1/4<p<1$ the limit $\gamma(p)=\lim_n n^{-1}\log_2 L_n$ exists almost surely on
+survival, is deterministic, lies in $(0,1)$ and is Lipschitz in $\log_2 p$~\cite{Shm}. How does $\gamma(p)$ behave
+as $p\to1$? The argument above gives $\gamma(p)\le 1-\delta(p)$ with $\delta(p)$ only polynomially small in $1-p$:
+condition \eqref{eq:choose} forces $K$ to grow like a power of $(1-p)^{-1}$, and the saving per scale is $1/(2K^2)$.
 \item \emph{A loss at every scale.} Lemma~\ref{lem:one} loses a fraction $1/(2K^2)$ of the weight only at scales
 separated by $\ell$ levels, because the empty sample squares need room. Is there a weight that loses a fixed
 fraction at every level, as in the heuristic $L_n\le 0.99^n2^{n+1}$ of~\cite[Section~1.6]{GGJ}?
@@ -275,11 +280,11 @@ absence of directed fractal percolation, which is established for $d=2$~\cite{Ch
 (see~\cite[Remark~1.8]{GGJ}).
 Sections~\ref{sec:holes} and~\ref{sec:weight} do not use that statement. The argument there, however, uses the plane through
 the one-parameter description of a directed path by its horizontal step fraction, on which the weight of
-Section~\ref{sec:weight} is built. Does Theorem~\ref{thm:main} hold for directed paths in every dimension three or more?
-\item \emph{Typical value.} Is $L_n/\mathbb E L_n$ concentrated, and at what scale does $\log L_n$ fluctuate? Both
-proofs above control only the upper tail.
-\item \emph{Lower bound.} For $p>1/4$ the limiting set is nonempty with positive probability, and on this event
-\cite[Remark~1.9]{GGJ} sketches a polynomial lower bound. Is the lower exponent equal to the upper one, and is it continuous in $p$?
+Section~\ref{sec:weight} is built. In every dimension $d\ge2$ the almost sure exponent is below one~\cite{Shm}.
+Does the finite-$n$ bound of Theorem~\ref{thm:main}, with probability $1-2^{-n}$ and an explicit $\delta$, hold for
+directed paths in every dimension three or more?
+\item \emph{Typical value.} Conditional on survival, $\log L_n$ fluctuates on scale one~\cite{Shm}. Does
+$2^{-\gamma n}L_n$ converge in distribution on survival? The proofs above control only the upper tail.
 \end{enumerate}
 
 \section*{Code and data availability}
@@ -345,6 +350,8 @@ larger than 1 at high temperatures}, Probab. Theory Related Fields \textbf{174} 
 
 \bibitem[GGJ]{GGJ} S.~Ganguly, V.~Ginsburg and K.~Jing, \emph{Directed fractal percolation and non-Lipschitz
 variants}, arXiv:2610.12366 (2026).
+\bibitem[Shm]{Shm} Y.~Shmalo, \emph{Growth and fluctuations of directed passage in dyadic fractal percolation},
+Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.25157917}
 \bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
 \url{https://github.com/yspennstate/math-brain-public}
 \bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
