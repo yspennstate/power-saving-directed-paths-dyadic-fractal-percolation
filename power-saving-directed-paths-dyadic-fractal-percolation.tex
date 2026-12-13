@@ -269,14 +269,16 @@ $k\ge 1+n/(2m)$ and $2mk\ge n$, hence
 \section*{Open problems}
 \begin{enumerate}
 \item \emph{The exponent.} For $1/4<p<1$ the limit $\gamma(p)=\lim_n n^{-1}\log_2 L_n$ exists almost surely on
-survival, is deterministic, lies in $(0,1)$ and is Lipschitz in $\log_2 p$~\cite{Shm}. How does $\gamma(p)$ behave
-as $p\to1$? The argument above gives $\gamma(p)\le 1-\delta(p)$ with $\delta(p)$ only polynomially small in $1-p$:
-condition \eqref{eq:choose} forces $K$ to grow like a power of $(1-p)^{-1}$, and the saving per scale is $1/(2K^2)$.
+survival, is deterministic, lies in $(0,1)$ and is Lipschitz in $\log_2 p$~\cite{Shm}; with $\gamma(1)=1$ this gives
+$1-\gamma(p)\le\log_2(1/p)$. The argument above gives $1-\gamma(p)\ge\delta(p)$ with $\delta(p)$ only polynomially
+small in $1-p$: condition \eqref{eq:choose} forces $K$ to grow like a power of $(1-p)^{-1}$, and the saving per
+scale is $1/(2K^2)$. What is the order of $1-\gamma(p)$ as $p\to1$?
 \item \emph{A loss at every scale.} Lemma~\ref{lem:one} loses a fraction $1/(2K^2)$ of the weight only at scales
 separated by $\ell$ levels, because the empty sample squares need room. Is there a weight that loses a fixed
 fraction at every level, as in the heuristic $L_n\le 0.99^n2^{n+1}$ of~\cite[Section~1.6]{GGJ}?
-\item \emph{Typical value.} Conditional on survival, $\log L_n$ fluctuates on scale one~\cite{Shm}. Does
-$2^{-\gamma n}L_n$ converge in distribution on survival? The proofs above control only the upper tail.
+\item \emph{Typical value.} Conditional on survival, $L_n/\ell_n$ has variance bounded above and away from zero,
+where $\ell_n$ is the normalization of~\cite[Theorem~1.2]{Shm}. Does $L_n/\ell_n$ converge in distribution on
+survival? The proofs above control only the upper tail.
 \end{enumerate}
 
 \section*{Code and data availability}
