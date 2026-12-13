@@ -73,10 +73,10 @@ For each $0\le p<1$ there are $\delta>0$ and an integer $n_0$ such that
 For $p=3/4$ one may take $\delta=1/(184\cdot 2^{46})$ and $n_0=23(16\cdot 2^{46}+2)$.
 \end{theorem}
 
-The growth exponent itself is determined in \cite{Shm}: in every dimension $d\ge 2$ and for $2^{-d}<p<1$,
-$L_n=2^{\gamma n+o(n)}$ almost surely on survival, with a deterministic $0<\gamma<1$, both for coordinatewise
-increasing paths and for nearest-neighbour space-time paths. That result contains the power saving of
-Theorem~\ref{thm:main} as an almost sure statement, without the explicit $\delta$ and the bound $2^{-n}$.
+Theorem~1.3 of \cite{Shm} extends Theorem~\ref{thm:main} to every dimension $d\ge2$ and to all continuous
+directed paths, with the bound $e^{-2cn}$ in place of $2^{-n}$, by a different geometric argument. The same paper
+determines the growth exponent: for $2^{-d}<p<1$, $L_n=2^{\gamma n+o(n)}$ almost surely on survival, with a
+deterministic $0<\gamma<1$, both for coordinatewise increasing paths and for nearest-neighbour space-time paths.
 
 The constants are far from what the method can give and far from the truth; the point is that the exponent
 saving is fixed. Section~\ref{sec:holes} shows that, with high probability, at least half of a sparse sequence of
@@ -275,14 +275,6 @@ condition \eqref{eq:choose} forces $K$ to grow like a power of $(1-p)^{-1}$, and
 \item \emph{A loss at every scale.} Lemma~\ref{lem:one} loses a fraction $1/(2K^2)$ of the weight only at scales
 separated by $\ell$ levels, because the empty sample squares need room. Is there a weight that loses a fixed
 fraction at every level, as in the heuristic $L_n\le 0.99^n2^{n+1}$ of~\cite[Section~1.6]{GGJ}?
-\item \emph{Higher dimensions.} The result of~\cite{GGJ} is restricted to the plane because its base estimate uses the
-absence of directed fractal percolation, which is established for $d=2$~\cite{Cha} and expected in every dimension
-(see~\cite[Remark~1.8]{GGJ}).
-Sections~\ref{sec:holes} and~\ref{sec:weight} do not use that statement. The argument there, however, uses the plane through
-the one-parameter description of a directed path by its horizontal step fraction, on which the weight of
-Section~\ref{sec:weight} is built. In every dimension $d\ge2$ the almost sure exponent is below one~\cite{Shm}.
-Does the finite-$n$ bound of Theorem~\ref{thm:main}, with probability $1-2^{-n}$ and an explicit $\delta$, hold for
-directed paths in every dimension three or more?
 \item \emph{Typical value.} Conditional on survival, $\log L_n$ fluctuates on scale one~\cite{Shm}. Does
 $2^{-\gamma n}L_n$ converge in distribution on survival? The proofs above control only the upper tail.
 \end{enumerate}
