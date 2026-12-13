@@ -74,7 +74,7 @@ For $p=3/4$ one may take $\delta=1/(184\cdot 2^{46})$ and $n_0=23(16\cdot 2^{46}
 \end{theorem}
 
 Theorem~1.3 of \cite{Shm} extends Theorem~\ref{thm:main} to every dimension $d\ge2$ and to all continuous
-directed paths, with the bound $e^{-2cn}$ in place of $2^{-n}$, by a different geometric argument. The same paper
+directed paths, with the bound $\exp(-2^{cn})$ in place of $2^{-n}$, by a different geometric argument. The same paper
 determines the growth exponent: for $2^{-d}<p<1$, $L_n=2^{\gamma n+o(n)}$ almost surely on survival, with a
 deterministic $0<\gamma<1$, both for coordinatewise increasing paths and for nearest-neighbour space-time paths.
 
@@ -279,6 +279,12 @@ fraction at every level, as in the heuristic $L_n\le 0.99^n2^{n+1}$ of~\cite[Sec
 \item \emph{Typical value.} Conditional on survival, $L_n/\ell_n$ has variance bounded above and away from zero,
 where $\ell_n$ is the normalization of~\cite[Theorem~1.2]{Shm}. Does $L_n/\ell_n$ converge in distribution on
 survival? The proofs above control only the upper tail.
+\item \emph{The mean in higher dimensions.} In the plane $\mathbb{E}L_n$ is comparable to $2^{\gamma n}$~\cite{Shm}.
+For $d\ge3$ two-sided bounds on $\mathbb{E}L_n/2^{\gamma n}$ are open~\cite{Shm}. The argument above is planar: the
+weight of Section~\ref{sec:weight} is built on the one-parameter description of a directed path by its horizontal
+step fraction, and it bounds $L_n$ only from above.
+\item \emph{A formula for the exponent.} Is there a closed form for $\gamma(p)$~\cite{Shm}? The bound $1-\delta(p)$ obtained here comes from a single
+choice of the parameters $K$ and $\ell$ in \eqref{eq:choose} and is not expected to be sharp for any $p$.
 \end{enumerate}
 
 \section*{Code and data availability}
