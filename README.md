@@ -9,3 +9,5 @@ In planar dyadic fractal percolation with retention probability p < 1, let L_n b
 - `power-saving-directed-paths-dyadic-fractal-percolation.tex`, `power-saving-directed-paths-dyadic-fractal-percolation.pdf`: the paper. The bibliography is inside the .tex; it compiles with pdflatex run twice.
 - `check_constants.py`: checks the numerical constants of the proof in exact integer and rational arithmetic (Python 3, standard library only). Run `python check_constants.py`; it prints each check and ends with `ALL PASS`.
 - `CHECK.log`: the output of that run.
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25140631
